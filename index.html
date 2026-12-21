@@ -583,7 +583,7 @@ function footer(){const f=L('footer')||`© ${new Date().getFullYear()} ${S.site.
 
 /* ---------- home ---------- */
 function vHome(){const ws=S.worlds;
- return `<section class="hero"><h1>${ed('site:title',S.site.title)}</h1>${S.site.subtitle||EDIT?`<p>${ed('site:subtitle',S.site.subtitle)}</p>`:''}<div class="stat"><div><b>${ws.length}</b>${ed('label:worldCount',L('worldCount'))}</div><div><b>${S.chars.length}</b>${ed('label:charCount',L('charCount'))}</div></div>${S.sample&&EDIT?'<p class="smp">目前是範例內容。虛線框起來的文字都可以直接點開修改；卡片右上角的把手可以拖曳排序。</p>':''}</section><hr class="hr">
+ return `<section class="hero"><h1>${ed('site:title',S.site.title)}</h1>${S.site.subtitle||EDIT?`<p>${ed('site:subtitle',S.site.subtitle)}</p>`:''}${S.sample&&EDIT?'<p class="smp">目前是範例內容。虛線框起來的文字都可以直接點開修改；卡片右上角的把手可以拖曳排序。</p>':''}</section><hr class="hr">
  <section class="band"><div class="sec-h"><h2>${ed('label:worlds',L('worlds'))}</h2>${E(`<button class="btn pri" data-act="addWorld">${ic('plus')}新增世界觀</button>`)}</div>
  ${ws.length?`<div class="wgrid" data-sort="World">${ws.map(wcard).join('')}</div>`:empty('還沒有世界觀。',EDIT?`<button class="btn pri" data-act="addWorld">${ic('plus')}建立第一個世界觀</button>`:'')}</section>`}
 function wcard(w){const cs=charsOf(w.id);return `<a class="wcard" href="#w-${w.id}" data-sid="${w.id}" draggable="false">${E(grip('cgrip'))}<div class="cov">${pic(w.cover,w.name)}</div><div class="wb"><h3>${esc(w.name)}</h3>${w.tagline?`<p>${esc(w.tagline)}</p>`:''}<div class="cnt">${cs.length?`<span class="avs">${cs.slice(0,5).map(c=>`<span>${pic(c.avatar,c.name)}</span>`).join('')}</span>`:''}${cs.length} ${esc(L('charCount'))}</div></div></a>`}
