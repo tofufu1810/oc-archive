@@ -12,7 +12,16 @@
    PICTURE: 世界觀封面與角色立繪本身；介面退成細線與留白
    COLOUR and TYPE: 黑白灰中性色＋使用者自訂的一個重點色；Noto Serif TC 標題、Noto Sans TC 內文
    LAYOUT: 細頂列、大標題帶、黏頂分頁、內容網格；600px 以下單欄堆疊 */
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f6,#0e0e0e);--card:light-dark(#fff,#161616);--ink:light-dark(#151515,#ececeb);--mut:light-dark(#6b6b69,#9c9c9a);--line:light-dark(#e2e2df,#2b2b2b);--soft:light-dark(#efefec,#1d1d1d);--ac:#d7263d;--on-ac:#fff;--acs:color-mix(in srgb,var(--ac) 13%,transparent);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--r:10px}
+@font-face {
+  font-family: "Kuromincho";
+  src: url("./KuroHanaMincho-ExtraBold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Kaisei Tokumin";
+  src: url("./KaiseiTokumin-Regular.ttf") format("truetype");
+}
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f6,#0e0e0e);--card:light-dark(#fff,#161616);--ink:light-dark(#151515,#ececeb);--mut:light-dark(#6b6b69,#9c9c9a);--line:light-dark(#e2e2df,#2b2b2b);--soft:light-dark(#efefec,#1d1d1d);--ac:#d7263d;--on-ac:#fff;--acs:color-mix(in srgb,var(--ac) 13%,transparent);--serif:"Noto Serif TC","Songti TC","Kuromincho",serif;--sans:"Noto Sans TC","PingFang TC","Kaisei Tokumin",system-ui,sans-serif;--r:10px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
