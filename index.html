@@ -895,7 +895,7 @@ function artForm(cid,tid,aid){const t=tabOf(cid,tid),a=aid?t.items.find(x=>x.id=
 function relForm(cid,rid){const c=C(cid),r=rid?c.relations.find(x=>x.id===rid):null;const others=S.chars.filter(o=>o.id!==cid);
  if(!others.length){toast('還沒有其他角色可以建立關係');return}
  const groups=[...S.worlds.map(w=>[w.name,others.filter(o=>o.worldId===w.id)]),['其他',others.filter(o=>!W(o.worldId))]].filter(g=>g[1].length);
- modal({title:r?'編輯關係':'新增關係',body:fld('對象',`<select name="to">${groups.map(([n,l])=>`<optgroup label="${esc(n)}">${l.map(o=>`<option value="${o.id}" ${r&&r.to===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}</optgroup>`).join('')}</select>`)+fld('關係',inp('label',r?.label||'','例如：青梅竹馬、宿敵、師徒'))+`<label class="ck"><input type="checkbox" name="mutual" ${r?.mutual?'checked':''}>雙向關係（對方也是這樣看待${esc(c.name)}）</label>`+fld('補充',ta('note',r?.note||'',3)),
+ modal({title:r?'編輯關係':'新增關係',body:fld('對象',`<select name="to">${groups.map(([n,l])=>`<optgroup label="${esc(n)}">${l.map(o=>`<option value="${o.id}" ${r&&r.to===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}</optgroup>`).join('')}</select>`)+fld('關係',inp('label',r?.label||'','例如：青梅竹馬、宿敵、師徒'))+`<label class="ck"><input type="checkbox" name="mutual" ${r?.mutual?'checked':''}>Mutual（對方也是這樣看待${esc(c.name)}）</label>`+fld('補充',ta('note',r?.note||'',3)),
  onOk:f=>{const v=vals(f);if(!need(v.label,'請填寫關係'))return false;const d={to:v.to,label:v.label.trim(),mutual:!!v.mutual,note:v.note};if(r)Object.assign(r,d);else c.relations.push({id:uid(),...d});save();render()}})}
 
 
