@@ -742,7 +742,7 @@ function cRel(c,t){const out=c.relations.map(r=>({r,o:C(r.to)})).filter(x=>x.o&&
  const edges=[...out.map(x=>({a:c.id,b:x.o.id,label:x.r.label,mutual:!!x.r.mutual})),...inc.map(x=>({a:x.o.id,b:c.id,label:x.r.label,mutual:!!x.r.mutual}))];
  if(nodes.length>1)GR.push({key:'c'+c.id,nodes,edges,center:c.id});
  const wn=o=>o.worldId!==c.worldId&&W(o.worldId)?`<span class="w">${esc(W(o.worldId).name)}</span>`:'';
- const item=(x,own)=>`<div class="rel"${own?` data-sid="${x.r.id}"`:''}><a class="ra" href="#c-${x.o.id}" aria-label="${esc(x.o.name)}">${pic(x.o.avatar,x.o.name)}</a><div><a class="nm" href="#c-${x.o.id}">${esc(x.o.name)}</a> ${wn(x.o)}<div><b>${esc(x.r.label)}</b>${x.r.mutual?' <span class="w">雙向</span>':''}</div>${x.r.note?`<p>${esc(x.r.note)}</p>`:''}</div>${own?E(ctl('Rel',c.id,x.r.id)):''}</div>`;
+ const item=(x,own)=>`<div class="rel"${own?` data-sid="${x.r.id}"`:''}><a class="ra" href="#c-${x.o.id}" aria-label="${esc(x.o.name)}">${pic(x.o.avatar,x.o.name)}</a><div><a class="nm" href="#c-${x.o.id}">${esc(x.o.name)}</a> ${wn(x.o)}<div><b>${esc(x.r.label)}</b>${x.r.mutual?' <span class="w">Mutual</span>':''}</div>${x.r.note?`<p>${esc(x.r.note)}</p>`:''}</div>${own?E(ctl('Rel',c.id,x.r.id)):''}</div>`;
  return `<div class="sec-h">${H(c,t)}${E(`<button class="btn pri" data-act="addRel" data-id="${c.id}">${ic('plus')}新增關係</button>`)}</div>
  ${nodes.length>1?`<div class="fig" data-graph="c${c.id}"><svg role="img" aria-label="${esc(c.name)}的關係圖"></svg></div>`:''}
  ${out.length||inc.length?`<div class="rels">${out.length?`<div><h3>${esc(L('relOut').replace('{name}',c.name))}</h3><div data-sort="Rel" data-p="${c.id}">${out.map(x=>item(x,true)).join('')}</div></div>`:''}${inc.length?`<div><h3>${esc(L('relIn').replace('{name}',c.name))}</h3>${inc.map(x=>item(x,false)).join('')}</div>`:''}</div>`:empty('還沒有任何關係。',EDIT?`<button class="btn pri" data-act="addRel" data-id="${c.id}">${ic('plus')}新增關係</button>`:'')}`}
@@ -750,8 +750,8 @@ function cParo(c,w,t){const ps=w?w.paros:[];const vs=c.paros.filter(v=>ps.some(p
  return `<div class="sec-h">${H(c,t)}${E(ps.length?`<button class="btn pri" data-act="addPv" data-id="${c.id}">${ic('plus')}新增 Paro 版本</button>`:'')}</div>
  ${EDIT&&!ps.length&&w?`<p class="note">先到「${esc(w.name)}」的 Paro 分支建立分支，才能幫角色新增版本。 <a href="#w-${w.id}-paro">前往 Paro 分支</a></p>`:''}
  ${vs.length?pvCards(vs,w,false):lk.length||o?'':(ps.length||!EDIT?empty('這個角色還沒有 Paro 版本。'):'')}
- ${lk.length?`<h3 class="lkh">在其他世界觀的版本</h3>${lkCards(lk)}`:''}
- ${o?`<h3 class="lkh">本體</h3>${lkCards([o])}`:''}`}
+ ${lk.length?`<h3 class="lkh">Versions in other AUs</h3>${lkCards(lk)}`:''}
+ ${o?`<h3 class="lkh">Original version</h3>${lkCards([o])}`:''}`}
 
 /* ---------- settings ---------- */
 function vSettings(){const s=S.site,presets=['#d7263d','#e2622b','#c99a06','#1f9d7a','#2f6fed','#7c4dff','#d6457f','#111111'];
