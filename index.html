@@ -603,13 +603,9 @@ function wAbout(w){const has=w.desc||w.sections.length;
 function wSide(w){return wExtraSections(w,'sideSections','SIDE CHARACTERS','SideSec','addSideSec','新增 Side Characters 段落')}
 function wPlot(w){return wExtraSections(w,'plotSections','PLOT STEM','PlotSec','addPlotSec','新增 Plot Stem 段落')}
 function wExtraSections(w,field,title,kind,action,button){
-  const list=w[field]||[];
- return `<div class="sec-h"><h2>${title}</h2>${E(`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`)}</div>
- ${list.length?`<div data-sort="${kind}" data-p="${w.id}">${list.map(s=>`<article data-sid="${s.id}" style="margin-top:44px;max-width:760px"><div class="sec-h" style="margin-bottom:10px"><h2>${esc(s.title)}</h2>${E(ctl(kind,w.id,s.id))}</div><div class="prose">${fmt(s.body)}</div>${kind==='PlotSec'?chipsOf((s.chars||[]).map(C).filter(Boolean)):''}</article>`).join('')}</div>`:empty('尚未新增段落。',EDIT?`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`:'')}
- `}
  const list=w[field]||[];
  return `<div class="sec-h"><h2>${title}</h2>${E(`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`)}</div>
- ${list.length?`<div data-sort="${kind}" data-p="${w.id}">${list.map(s=>`<article data-sid="${s.id}" style="margin-top:44px;max-width:760px"><div class="sec-h" style="margin-bottom:10px"><h2>${esc(s.title)}</h2>${E(ctl(kind,w.id,s.id))}</div><div class="prose">${fmt(s.body)}</div></article>`).join('')}</div>`:empty('尚未新增段落。',EDIT?`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`:'')}
+ ${list.length?`<div data-sort="${kind}" data-p="${w.id}">${list.map(s=>`<article data-sid="${s.id}" style="margin-top:44px;max-width:760px"><div class="sec-h" style="margin-bottom:10px"><h2>${esc(s.title)}</h2>${E(ctl(kind,w.id,s.id))}</div><div class="prose">${fmt(s.body)}</div>${kind==='PlotSec'?chipsOf((s.chars||[]).map(C).filter(Boolean)):''}</article>`).join('')}</div>`:empty('尚未新增段落。',EDIT?`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`:'')}
  `}
 function timeline(w,cid,t){const cs=charsOf(w.id);let f=cid||evF;if(!cid&&f!=='all'&&!cs.some(c=>c.id===f))f='all';
  const evs=f==='all'?w.events:w.events.filter(e=>e.chars.includes(f));
