@@ -603,6 +603,10 @@ function wAbout(w){const has=w.desc||w.sections.length;
 function wSide(w){return wExtraSections(w,'sideSections','SIDE CHARACTERS','SideSec','addSideSec','新增 Side Characters 段落')}
 function wPlot(w){return wExtraSections(w,'plotSections','PLOT STEM','PlotSec','addPlotSec','新增 Plot Stem 段落')}
 function wExtraSections(w,field,title,kind,action,button){
+  const list=w[field]||[];
+ return `<div class="sec-h"><h2>${title}</h2>${E(`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`)}</div>
+ ${list.length?`<div data-sort="${kind}" data-p="${w.id}">${list.map(s=>`<article data-sid="${s.id}" style="margin-top:44px;max-width:760px"><div class="sec-h" style="margin-bottom:10px"><h2>${esc(s.title)}</h2>${E(ctl(kind,w.id,s.id))}</div><div class="prose">${fmt(s.body)}</div>${kind==='PlotSec'?chipsOf((s.chars||[]).map(C).filter(Boolean)):''}</article>`).join('')}</div>`:empty('尚未新增段落。',EDIT?`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`:'')}
+ `}
  const list=w[field]||[];
  return `<div class="sec-h"><h2>${title}</h2>${E(`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`)}</div>
  ${list.length?`<div data-sort="${kind}" data-p="${w.id}">${list.map(s=>`<article data-sid="${s.id}" style="margin-top:44px;max-width:760px"><div class="sec-h" style="margin-bottom:10px"><h2>${esc(s.title)}</h2>${E(ctl(kind,w.id,s.id))}</div><div class="prose">${fmt(s.body)}</div></article>`).join('')}</div>`:empty('尚未新增段落。',EDIT?`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`:'')}
@@ -857,12 +861,17 @@ function secForm(wid,sid){const w=W(wid),s=sid?w.sections.find(x=>x.id===sid):nu
 function worldSecForm(wid,field,label,sid){
  const w=W(wid),list=w[field]||(w[field]=[]);
  const s=sid?list.find(x=>x.id===sid):null;
+ const cs=field==='plotSections'?charsOf(wid):[];
+ const sel=s?(s.chars||[]):[];
  modal({
   title:s?'編輯'+label:'新增'+label,
-  body:fld('標題',inp('title',s?.title||'','輸入段落標題'))+fld('內容',ta('body',s?.body||'',10),'空一行會分成新段落'),
+  body:fld('標題',inp('title',s?.title||'','輸入段落標題'))+
+  fld('內容',ta('body',s?.body||'',10),'空一行會分成新段落')+
+  (cs.length?fldD('相關角色',`<div class="checks">${cs.map(c=>`<label><input type="checkbox" name="chars" value="${c.id}" ${sel.includes(c.id)?'checked':''}>${esc(c.name)}</label>`).join('')}</div>`):''),
   onOk:f=>{
    const v=vals(f);
    if(!need(v.title,'請填寫標題'))return false;
+   if(field==='plotSections')v.chars=$$('input[name=chars]:checked',f).map(x=>x.value);
    if(s)Object.assign(s,v);
    else list.push({id:uid(),...v});
    save();
