@@ -510,7 +510,7 @@ const tplOf=id=>S.templates.find(t=>t.id===id);
 const tabOf=(cid,tid)=>{const c=C(cid);return c?c.tabs.find(t=>t.id===tid):null};
 const E=h=>EDIT?h:'';
 
-const DEF_L={worlds:'世界觀',worldCount:'個世界觀',charCount:'位角色',allWorlds:'所有世界觀',wChars:'角色',wAbout:'世界設定',wSide:'Side Characters',wPlot:'Plot Stem',wTimeline:'時間線',wGraph:'關係圖',wParo:'Paro 分支',graphNote:'拖曳可以調整位置，點角色前往個人頁。',paroNote:'從本篇長出去的平行宇宙，點任一分支看詳情。',main:'本篇',refs:'設定圖',relOut:'{name} → 對方',relIn:'對方 → {name}',paroChars:'這個分支的角色',paroKids:'再延伸出去的分支',footer:''};
+const DEF_L={worlds:'世界觀',worldCount:'個世界觀',charCount:'位角色',allWorlds:'所有世界觀',wChars:'角色',wAbout:'世界設定',wSide:'SIDE CHARACTERS',wPlot:'PLOT STEM',wTimeline:'時間線',wGraph:'關係圖',wParo:'Paro 分支',graphNote:'拖曳可以調整位置，點角色前往個人頁。',paroNote:'從本篇長出去的平行宇宙，點任一分支看詳情。',main:'本篇',refs:'設定圖',relOut:'{name} → 對方',relIn:'對方 → {name}',paroChars:'這個分支的角色',paroKids:'再延伸出去的分支',footer:''};
 const L_DESC=[['worlds','首頁的「世界觀」標題'],['worldCount','首頁統計：世界觀'],['charCount','首頁統計：角色'],['allWorlds','回到首頁的連結'],['wChars','世界觀分頁：角色'],['wAbout','世界觀分頁：世界設定'],['wSide','世界觀分頁：Side Characters'],['wPlot','世界觀分頁：Plot Stem'],['wTimeline','世界觀分頁：時間線'],['wGraph','世界觀分頁：關係圖'],['wParo','世界觀分頁：Paro 分支'],['graphNote','關係圖說明文字'],['paroNote','Paro 分支說明文字'],['main','Paro 樹的根'],['refs','介紹裡的設定圖標題'],['relOut','關係：角色看對方（{name} 會換成角色名）'],['relIn','關係：對方看角色'],['paroChars','分支頁：角色區標題'],['paroKids','分支頁：子分支區標題'],['footer','頁尾文字（留空顯示 © 年份 網站名稱）']];
 const L=k=>S.labels[k]??DEF_L[k]??'';
 const TYPES={intro:{name:'介紹',label:'介紹＋設定圖',unique:1},gallery:{name:'圖庫',label:'圖庫'},articles:{name:'文章',label:'文章'},text:{name:'自由文字',label:'自由文字'},timeline:{name:'時間線',label:'時間線',unique:1},rel:{name:'關係',label:'關係',unique:1},paro:{name:'Paro',label:'Paro 版本',unique:1}};
@@ -600,8 +600,8 @@ function wAbout(w){const has=w.desc||w.sections.length;
  return `<div class="sec-h"><h2>${ed('label:wAbout',L('wAbout'))}</h2>${E(`<div class="row"><button class="btn" data-act="editWorld" data-id="${w.id}">${ic('edit')}編輯總覽</button><button class="btn pri" data-act="addSec" data-w="${w.id}">${ic('plus')}新增設定段落</button></div>`)}</div>
  ${w.desc?`<div class="prose lead">${fmt(w.desc)}</div>`:''}${!has?empty('尚未撰寫世界設定。'):''}
  <div data-sort="Sec" data-p="${w.id}">${w.sections.map(s=>`<article data-sid="${s.id}" style="margin-top:44px;max-width:760px"><div class="sec-h" style="margin-bottom:10px"><h2>${esc(s.title)}</h2>${E(ctl('Sec',w.id,s.id))}</div><div class="prose">${fmt(s.body)}</div></article>`).join('')}</div>`}
-function wSide(w){return wExtraSections(w,'sideSections','Side Characters','SideSec','addSideSec','新增 Side Characters 段落')}
-function wPlot(w){return wExtraSections(w,'plotSections','Plot Stem','PlotSec','addPlotSec','新增 Plot Stem 段落')}
+function wSide(w){return wExtraSections(w,'sideSections','SIDE CHARACTERS','SideSec','addSideSec','新增 Side Characters 段落')}
+function wPlot(w){return wExtraSections(w,'plotSections','PLOT STEM','PlotSec','addPlotSec','新增 Plot Stem 段落')}
 function wExtraSections(w,field,title,kind,action,button){
  const list=w[field]||[];
  return `<div class="sec-h"><h2>${title}</h2>${E(`<button class="btn pri" data-act="${action}" data-w="${w.id}">＋${button}</button>`)}</div>
